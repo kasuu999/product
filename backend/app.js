@@ -24,19 +24,14 @@ const app = express()
 
 app.use(express.json())
 
-
-
 const limiter = rateLimit({
-
     windowMs: 15 * 60 * 1000,
-
     max: 100,
-
     message: "Too many requests"
-
 })
+
 app.use(cors({
-  origin: "http://localhost:3000",
+  origin: process.env.CLIENT_URL || "http://localhost:3000",
   credentials: true
 }))
 
@@ -56,14 +51,14 @@ app.use("/api/jobs", jobRoutes)
 app.use("/api/admin", adminRoutes)
 app.use("/api/chatbot", chatbotRoutes)
 
-app.use(errorMiddleware)
-
 // Serve frontend
 const frontendDistPath = path.join(__dirname, "../labour-hiring-frontend/dist");
 app.use(express.static(frontendDistPath));
 
-app.get("(.*)", (req, res) => {
+app.get("/*splat", (req, res) => {
   res.sendFile(path.join(frontendDistPath, "index.html"));
 });
+
+app.use(errorMiddleware)
 
 export default app
