@@ -3,7 +3,7 @@ import { FiMessageSquare, FiSend, FiX } from "react-icons/fi";
 import axios from "axios";
 
 // Backend URL – expects VITE_BACKEND_URL in Vite .env (prefixed with VITE_)
-const BACKEND_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8080/api";
+const BACKEND_URL = import.meta.env.VITE_API_BASE_URL || "/api";
 
 export default function ChatWidget() {
   const [open, setOpen] = useState(false);

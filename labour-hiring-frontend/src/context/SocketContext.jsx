@@ -22,7 +22,8 @@ export function SocketProvider({ children }) {
     }
 
     // Backend chal raha hai tabhi connect karo
-    const socket = io(import.meta.env.VITE_SOCKET_URL, {
+    const socketUrl = import.meta.env.VITE_SOCKET_URL || "/";
+    const socket = io(socketUrl, {
       transports: ["websocket"],
       reconnection: true,
       reconnectionAttempts: 3,
