@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { FiArrowLeft, FiUser, FiPhone, FiMail, FiCheck, FiX } from "react-icons/fi";
+import { FiArrowLeft, FiPhone, FiMail, FiCheck, FiX } from "react-icons/fi";
 import toast from "react-hot-toast";
 import DashboardLayout from "../../components/layout/DashboardLayout";
 import { InlineSpinner } from "../../components/common/Spinner";
@@ -22,7 +22,7 @@ export default function Applicants() {
       try {
         const [jobRes, appRes] = await Promise.all([
           jobService.getJobById(jobId),
-          applicationService.getApplicationsByJob(jobId),
+          jobService.getRankedApplicants(jobId),
         ]);
         setJob(jobRes.data?.job || jobRes.job || jobRes.data || jobRes);
         setApplicants(appRes.data?.applications || appRes.applications || appRes.data || []);
@@ -116,9 +116,14 @@ export default function Applicants() {
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap mb-1">
                   <h3 className="font-semibold text-surface-900 text-sm">
-                    {app.labour?.name || "Applicant"}
+                    {app.labour?.name || app.labour?.fullName || "Applicant"}
                   </h3>
                   <span className={`badge ${getStatusColor(app.status)}`}>{app.status}</span>
+                  {app.matchScore !== undefined && (
+                    <span className="badge bg-purple-100 text-purple-700 font-bold border border-purple-200 shadow-sm ml-auto">
+                      {app.matchScore}% AI Match
+                    </span>
+                  )}
                 </div>
                 <div className="flex flex-wrap gap-3 text-xs text-surface-500">
                   {app.labour?.email && (

@@ -6,12 +6,15 @@ import DashboardLayout from "../../components/layout/DashboardLayout";
 import { InlineSpinner } from "../../components/common/Spinner";
 import { useAuth } from "../../context/AuthContext";
 import { profileService } from "../../services/profileService";
+import { jobService } from "../../services/jobService";
 import { getErrorMessage, timeAgo, getStatusColor } from "../../utils/helpers";
  
 export default function LabourDashboard() {
   const { user } = useAuth();
   const [data, setData] = useState(null);
+  const [recommendedJobs, setRecommendedJobs] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [recLoading, setRecLoading] = useState(true);
  
   useEffect(() => {
     const fetch = async () => {
@@ -24,7 +27,18 @@ export default function LabourDashboard() {
         setLoading(false);
       }
     };
+    const fetchRecs = async () => {
+      try {
+        const res = await jobService.getRecommendedJobs();
+        setRecommendedJobs(res.recommendations || []);
+      } catch (err) {
+        console.error("AI Recommendation Error:", err);
+      } finally {
+        setRecLoading(false);
+      }
+    };
     fetch();
+    fetchRecs();
   }, []);
  
   const stats = [
@@ -119,6 +133,47 @@ export default function LabourDashboard() {
                     <span className={`badge ${getStatusColor(app.status)}`}>
                       {app.status}
                     </span>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
+
+          {/* AI Recommended Jobs Section */}
+          <div className="card mt-6">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-surface-100 bg-primary-50/30">
+              <div>
+                <h2 className="font-semibold text-surface-900 flex items-center gap-2">
+                  <span>✨</span> Recommended for You
+                </h2>
+                <p className="text-xs text-surface-500 mt-0.5">Jobs matched to your skills using AI</p>
+              </div>
+            </div>
+            <div className="divide-y divide-surface-50">
+              {recLoading ? (
+                <div className="py-8"><InlineSpinner /></div>
+              ) : recommendedJobs.length === 0 ? (
+                <div className="py-10 text-center">
+                  <p className="text-surface-400 text-sm">Update your skills to get AI recommendations</p>
+                  <Link to="/profile" className="mt-2 text-sm text-primary-600 font-medium hover:text-primary-700">Go to Profile →</Link>
+                </div>
+              ) : (
+                recommendedJobs.map((rec) => (
+                  <div key={rec.job._id} className="px-5 py-4 flex items-center justify-between gap-3 hover:bg-surface-50 transition-colors">
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-semibold text-surface-900 truncate">
+                        {rec.job.title}
+                      </p>
+                      <p className="text-xs text-surface-500 mt-0.5">
+                        {rec.job.contractor?.fullName || rec.job.contractor?.name || "Contractor"} • {rec.job.location}
+                      </p>
+                    </div>
+                    <div className="flex flex-col items-end gap-1">
+                      <span className="badge bg-purple-100 text-purple-700 font-bold border border-purple-200 shadow-sm">
+                        {rec.matchScore}% Match
+                      </span>
+                      <Link to="/labour/jobs" className="text-[10px] font-medium text-primary-600 hover:text-primary-700">View Job</Link>
+                    </div>
                   </div>
                 ))
               )}

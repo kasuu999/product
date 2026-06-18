@@ -10,6 +10,7 @@ import authRoutes from "./routes/authRoutes.js"
 import labourRoutes from "./routes/labourRoutes.js"
 import contractorRoutes from "./routes/contractorRoutes.js"
 import jobRoutes from "./routes/jobRoutes.js"
+import chatbotRoutes from "./routes/chatbotRoutes.js"
 
 import errorMiddleware from "./middleware/errorMiddleware.js"
 import adminRoutes
@@ -32,7 +33,10 @@ const limiter = rateLimit({
     message: "Too many requests"
 
 })
-app.use(cors())
+app.use(cors({
+  origin: "http://localhost:3000",
+  credentials: true
+}))
 
 app.use(helmet())
 
@@ -52,6 +56,7 @@ app.use("/api/labour", labourRoutes)
 app.use("/api/contractor", contractorRoutes)
 app.use("/api/jobs", jobRoutes)
 app.use("/api/admin",adminRoutes)
+app.use("/api/chatbot", chatbotRoutes)
 app.use(express.json())
 
 

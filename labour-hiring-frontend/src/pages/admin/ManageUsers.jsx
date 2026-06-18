@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
-import { FiSearch, FiTrash2, FiShield, FiUser, FiX, FiChevronDown } from "react-icons/fi";
+import { FiSearch, FiTrash2, FiShield, FiUser, FiX } from "react-icons/fi";
 import toast from "react-hot-toast";
 import DashboardLayout from "../../components/layout/DashboardLayout";
 import { InlineSpinner } from "../../components/common/Spinner";

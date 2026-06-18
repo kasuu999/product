@@ -45,7 +45,7 @@ export default function Profile() {
         skills: userData.skills || "",
         experience: userData.experience || "",
       });
-    } catch (err) {
+    } catch {
       toast.error("Failed to load profile");
     } finally {
       setLoading(false);

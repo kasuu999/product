@@ -8,7 +8,8 @@ import {
     getAvailableJobs,
     applyForJob,
     getMyApplications,
-    getAcceptedJobs
+    getAcceptedJobs,
+    getRecommendedJobs
 } from "../controllers/labourController.js"
 
 const router = express.Router()
@@ -51,6 +52,14 @@ router.get(
     protect,
     allowRoles("LABOUR"),
     getAcceptedJobs
+)
+
+// Get Recommended Jobs (AI Phase 2)
+router.get(
+    "/recommended-jobs",
+    protect,
+    allowRoles("LABOUR"),
+    getRecommendedJobs
 )
 
 export default router

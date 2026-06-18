@@ -7,6 +7,12 @@ export const jobService = {
     return res.data;
   },
 
+  // Labour - recommended jobs (AI Phase 2)
+  getRecommendedJobs: async () => {
+    const res = await api.get("/labour/recommended-jobs");
+    return res.data;
+  },
+
   // Labour - apply for job
   applyForJob: async (jobId) => {
     const res = await api.post(`/labour/job/${jobId}/apply`);
@@ -31,6 +37,12 @@ export const jobService = {
     return res.data;
   },
 
+  // Contractor - generate AI description (Phase 3)
+  generateDescription: async (data) => {
+    const res = await api.post("/contractor/generate-description", data);
+    return res.data;
+  },
+
   // Contractor - get my jobs
   getContractorJobs: async () => {
     const res = await api.get("/contractor/jobs");
@@ -40,6 +52,12 @@ export const jobService = {
   // Contractor - get job applicants
   getJobApplicants: async (jobId) => {
     const res = await api.get(`/contractor/job/${jobId}/applicants`);
+    return res.data;
+  },
+
+  // Contractor - get ranked applicants (Phase 4)
+  getRankedApplicants: async (jobId) => {
+    const res = await api.get(`/contractor/job/${jobId}/ranked-applicants`);
     return res.data;
   },
 

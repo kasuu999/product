@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
+import toast from "react-hot-toast";
 import Button from "../common/Button";
 import Input from "../common/Input";
+import { jobService } from "../../services/jobService";
  
 const categories = [
   "Construction", "Electrical", "Plumbing", "Carpentry",
@@ -24,6 +26,7 @@ export default function JobForm({ initialData = {}, onSubmit, loading }) {
     ...initialData,
   });
   const [errors, setErrors] = useState({});
+  const [generatingDesc, setGeneratingDesc] = useState(false);
  
   useEffect(() => {
     if (initialData && Object.keys(initialData).length > 0) {
@@ -48,6 +51,33 @@ export default function JobForm({ initialData = {}, onSubmit, loading }) {
     onSubmit(form);
   };
  
+  const handleGenerateDescription = async () => {
+    if (!form.title && !form.category) {
+      toast.error("Please enter a Title or Category first to generate description.");
+      return;
+    }
+    try {
+      setGeneratingDesc(true);
+      const res = await jobService.generateDescription({
+        title: form.title,
+        category: form.category,
+        location: form.location,
+        salary: form.salary,
+        salaryType: form.salaryType,
+        jobType: form.jobType,
+        requirements: form.requirements
+      });
+      if (res.description) {
+        setForm((prev) => ({ ...prev, description: res.description }));
+        toast.success("Description generated!");
+      }
+    } catch (error) {
+      toast.error(error?.response?.data?.message || "Failed to generate description");
+    } finally {
+      setGeneratingDesc(false);
+    }
+  };
+ 
   const set = (field) => (e) => setForm({ ...form, [field]: e.target.value });
  
   return (
@@ -62,9 +92,19 @@ export default function JobForm({ initialData = {}, onSubmit, loading }) {
       />
  
       <div className="flex flex-col gap-1.5">
-        <label className="text-sm font-medium text-surface-700">
-          Description <span className="text-red-500">*</span>
-        </label>
+        <div className="flex items-center justify-between">
+          <label className="text-sm font-medium text-surface-700">
+            Description <span className="text-red-500">*</span>
+          </label>
+          <button
+            type="button"
+            onClick={handleGenerateDescription}
+            disabled={generatingDesc}
+            className="text-xs flex items-center gap-1 font-medium text-purple-600 hover:text-purple-700 disabled:opacity-50"
+          >
+            {generatingDesc ? "Generating..." : "✨ Generate Description with AI"}
+          </button>
+        </div>
         <textarea
           rows={4}
           placeholder="Describe the job requirements, duties, etc."

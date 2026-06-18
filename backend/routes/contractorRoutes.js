@@ -8,7 +8,9 @@ import {
     createJob,
     getMyJobs,
     getJobApplicants,
-    updateApplicationStatus
+    updateApplicationStatus,
+    generateJobDescription,
+    getRankedApplicants
 } from "../controllers/contractorController.js"
 
 const router = express.Router()
@@ -51,6 +53,22 @@ router.put(
     protect,
     allowRoles("CONTRACTOR"),
     updateApplicationStatus
+)
+
+// Generate AI Job Description (AI Phase 3)
+router.post(
+    "/generate-description",
+    protect,
+    allowRoles("CONTRACTOR"),
+    generateJobDescription
+)
+
+// Get Ranked Applicants (AI Phase 4)
+router.get(
+    "/job/:jobId/ranked-applicants",
+    protect,
+    allowRoles("CONTRACTOR"),
+    getRankedApplicants
 )
 
 export default router

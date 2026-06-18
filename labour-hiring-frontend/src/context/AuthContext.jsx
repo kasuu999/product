@@ -1,6 +1,6 @@
+/* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useEffect, useReducer, useCallback } from "react";
 import { authService } from "../services/authService";
-import { getErrorMessage } from "../utils/helpers";
 
 const AuthContext = createContext(null);
 

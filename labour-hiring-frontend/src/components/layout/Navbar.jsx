@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
-  FiBell, FiUser, FiLogOut, FiSettings, FiMenu, FiX, FiCheck
+  FiBell, FiUser, FiLogOut, FiMenu, FiX, FiCheck
 } from "react-icons/fi";
 import { useAuth } from "../../context/AuthContext";
 import { useSocket } from "../../context/SocketContext";

@@ -1,5 +1,5 @@
 import { FiMapPin, FiClock, FiDollarSign, FiBriefcase } from "react-icons/fi";
-import { formatDate, truncate, getStatusColor } from "../../utils/helpers";
+import { formatDate, truncate } from "../../utils/helpers";
 import Button from "../common/Button";
  
 export default function JobCard({ job, onApply, onViewApplicants, onEdit, onDelete, role, applied = false }) {

@@ -4,7 +4,7 @@ import { AuthProvider } from "./context/AuthContext";
 import { SocketProvider } from "./context/SocketContext";
 import AppRoutes from "./routes/AppRoutes";
 import ErrorBoundary from "./components/common/ErrorBoundary";
-
+import ChatWidget from "./components/common/ChatWidget";
 export default function App() {
   return (
     <ErrorBoundary>

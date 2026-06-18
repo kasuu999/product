@@ -26,6 +26,11 @@ const jobSchema = new mongoose.Schema({
         type: String,
         enum: ["OPEN", "CLOSED"],
         default: "OPEN"
+    },
+
+    embedding: {
+        type: [Number],
+        default: []
     }
 
 }, {

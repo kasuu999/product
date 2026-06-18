@@ -2,7 +2,7 @@ import api from "../../api/axios";
 import { useState } from "react";
 
 import { Link, useNavigate } from "react-router-dom";
-import { FiUser, FiMail, FiLock, FiEye, FiEyeOff, FiBriefcase } from "react-icons/fi";
+import { FiUser, FiMail, FiLock, FiEye, FiEyeOff } from "react-icons/fi";
 import toast from "react-hot-toast";
 import { useAuth } from "../../context/AuthContext";
 import { getErrorMessage } from "../../utils/helpers";
@@ -37,7 +37,7 @@ export default function Register() {
     return Object.keys(e).length === 0;
   };
  
- const handleSubmit = async (e) => {
+const handleSubmit = async (e) => {
   e.preventDefault();
   if (!validate()) return;
   setLoading(true);
