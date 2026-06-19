@@ -7,6 +7,7 @@ import {
     contractorDashboard,
     createJob,
     getMyJobs,
+    updateJob,
     getJobApplicants,
     updateApplicationStatus,
     generateJobDescription,
@@ -37,6 +38,14 @@ router.get(
     protect,
     allowRoles("CONTRACTOR"),
     getMyJobs
+)
+
+// Update Job
+router.put(
+    "/job/:id",
+    protect,
+    allowRoles("CONTRACTOR"),
+    updateJob
 )
 
 // Get Applicants Of Particular Job

@@ -4,14 +4,14 @@ export const applicationService = {
   // Contractor - accept or reject
   acceptApplication: async (applicationId) => {
     const res = await api.put(`/contractor/application/${applicationId}`, {
-      status: "accepted",
+      status: "ACCEPTED",
     });
     return res.data;
   },
 
   rejectApplication: async (applicationId) => {
     const res = await api.put(`/contractor/application/${applicationId}`, {
-      status: "rejected",
+      status: "REJECTED",
     });
     return res.data;
   },

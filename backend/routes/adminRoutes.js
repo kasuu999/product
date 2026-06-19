@@ -3,7 +3,9 @@ import express from "express"
 import {
    getAllUsers,
    getAllJobs,
-   deleteJob
+   deleteJob,
+   deleteUser,
+   updateUserRole
 }
 from "../controllers/adminController.js"
 
@@ -33,6 +35,16 @@ router.get(
 router.delete(
    "/job/:id",
    deleteJob
+)
+
+router.delete(
+   "/users/:id",
+   deleteUser
+)
+
+router.patch(
+   "/users/:id/role",
+   updateUserRole
 )
 
 export default router

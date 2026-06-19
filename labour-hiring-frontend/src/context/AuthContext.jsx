@@ -4,6 +4,11 @@ import { authService } from "../services/authService";
 
 const AuthContext = createContext(null);
 
+const normalizeUser = (user) => ({
+  ...user,
+  name: user?.fullName || user?.name || "",
+});
+
 const initialState = {
   user: null,
   accessToken: null,
@@ -42,7 +47,7 @@ export function AuthProvider({ children }) {
     if (token && userStr) {
       try {
         const user = JSON.parse(userStr);
-        dispatch({ type: "SET_AUTH", payload: { user, accessToken: token } });
+        dispatch({ type: "SET_AUTH", payload: { user: normalizeUser(user), accessToken: token } });
       } catch {
         localStorage.clear();
         dispatch({ type: "LOGOUT" });
@@ -58,12 +63,13 @@ export function AuthProvider({ children }) {
     // Backend refreshToken cookie me set karta hai, body me nahi
     // accessToken aur user body me aate hain
     const { accessToken, user } = data;
+    const normalizedUser = normalizeUser(user);
 
     localStorage.setItem("accessToken", accessToken);
-    localStorage.setItem("user", JSON.stringify(user));
+    localStorage.setItem("user", JSON.stringify(normalizedUser));
 
-    dispatch({ type: "SET_AUTH", payload: { user, accessToken } });
-    return user;
+    dispatch({ type: "SET_AUTH", payload: { user: normalizedUser, accessToken } });
+    return normalizedUser;
   }, []);
 
   const register = useCallback(async (formData) => {

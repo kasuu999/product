@@ -20,7 +20,12 @@ export default function LabourDashboard() {
     const fetch = async () => {
       try {
         const res = await profileService.getLabourDashboard();
-        setData(res.data || res);
+        const dashboard = res.dashboard || res;
+        setData({
+          totalApplications: dashboard.totalApplications ?? 0,
+          accepted: dashboard.acceptedJobs ?? dashboard.accepted ?? 0,
+          pending: dashboard.pendingApplications ?? dashboard.pending ?? 0,
+        });
       } catch (err) {
         toast.error(getErrorMessage(err));
       } finally {

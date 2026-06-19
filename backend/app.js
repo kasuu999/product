@@ -30,8 +30,13 @@ const limiter = rateLimit({
     message: "Too many requests"
 })
 
+const clientUrl =
+  process.env.CLIENT_URL ||
+  process.env.FRONTEND_URL ||
+  "http://localhost:3000"
+
 app.use(cors({
-  origin: process.env.CLIENT_URL || "http://localhost:3000",
+  origin: clientUrl,
   credentials: true
 }))
 
@@ -51,14 +56,14 @@ app.use("/api/jobs", jobRoutes)
 app.use("/api/admin", adminRoutes)
 app.use("/api/chatbot", chatbotRoutes)
 
-// Serve frontend
+app.use(errorMiddleware)
+
+// Serve frontend (production build)
 const frontendDistPath = path.join(__dirname, "../labour-hiring-frontend/dist");
 app.use(express.static(frontendDistPath));
 
-app.get("/*splat", (req, res) => {
+app.get(/^(?!\/api).*/, (req, res) => {
   res.sendFile(path.join(frontendDistPath, "index.html"));
 });
-
-app.use(errorMiddleware)
 
 export default app

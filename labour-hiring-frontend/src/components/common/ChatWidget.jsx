@@ -1,9 +1,6 @@
 import { useState } from "react";
 import { FiMessageSquare, FiSend, FiX } from "react-icons/fi";
-import axios from "axios";
-
-// Backend URL – expects VITE_BACKEND_URL in Vite .env (prefixed with VITE_)
-const BACKEND_URL = import.meta.env.VITE_API_BASE_URL || "/api";
+import api from "../../api/axios";
 
 export default function ChatWidget() {
   const [open, setOpen] = useState(false);
@@ -20,7 +17,7 @@ export default function ChatWidget() {
     setMsg("");
     setLoading(true);
     try {
-      const { data } = await axios.post(`${BACKEND_URL}/chatbot/ask`, { message: userMsg });
+      const { data } = await api.post("/chatbot/ask", { message: userMsg });
       const reply = data?.reply || "Sorry, I could not understand that.";
       setHistory((h) => [...h, { role: "assistant", text: reply }]);
     } catch (e) {

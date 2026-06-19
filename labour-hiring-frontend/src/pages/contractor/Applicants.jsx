@@ -25,7 +25,7 @@ export default function Applicants() {
           jobService.getRankedApplicants(jobId),
         ]);
         setJob(jobRes.data?.job || jobRes.job || jobRes.data || jobRes);
-        setApplicants(appRes.data?.applications || appRes.applications || appRes.data || []);
+        setApplicants(appRes.applicants || appRes.data?.applicants || []);
       } catch (err) {
         toast.error(getErrorMessage(err));
       } finally {

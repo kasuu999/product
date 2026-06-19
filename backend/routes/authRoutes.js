@@ -1,13 +1,13 @@
 import express from "express"
 import validate from "../middleware/validateMiddleware.js"
 import protect from "../middleware/authMiddleware.js"
-import upload
-from "../middleware/uploadMiddleware.js"
+import upload from "../middleware/uploadMiddleware.js"
 import { registerSchema }
 from "../validators/authValidator.js"
 import {
     register,
     login,
+    logout,
     refreshToken,
     forgotPassword,
     resetPassword,
@@ -24,6 +24,8 @@ router.post(
 )
 
 router.post("/login", login)
+
+router.post("/logout", logout)
 
 router.post(
    "/refresh-token",

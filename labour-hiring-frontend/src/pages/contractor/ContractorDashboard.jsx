@@ -17,7 +17,13 @@ export default function ContractorDashboard() {
     const fetch = async () => {
       try {
         const res = await profileService.getContractorDashboard();
-        setData(res.data || res);
+        const dashboard = res.dashboard || res;
+        setData({
+          totalJobs: dashboard.totalJobs ?? 0,
+          activeJobs: dashboard.activeJobs ?? 0,
+          totalApplicants: dashboard.totalApplications ?? dashboard.totalApplicants ?? 0,
+          totalAccepted: dashboard.totalAccepted ?? 0,
+        });
       } catch (err) {
         toast.error(getErrorMessage(err));
       } finally {

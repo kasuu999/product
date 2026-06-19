@@ -148,6 +148,53 @@ export const getMyJobs = async (req, res) => {
 
 
 
+// Update Job
+export const updateJob = async (req, res) => {
+
+    try {
+
+        const { id } = req.params
+
+        const job = await Job.findById(id)
+
+        if (!job) {
+            return res.status(404).json({
+                success: false,
+                message: "Job not found"
+            })
+        }
+
+        if (job.contractor.toString() !== req.user._id.toString()) {
+            return res.status(403).json({
+                success: false,
+                message: "Unauthorized"
+            })
+        }
+
+        const updatedJob = await Job.findByIdAndUpdate(
+            id,
+            req.body,
+            { new: true, runValidators: true }
+        )
+
+        res.status(200).json({
+            success: true,
+            job: updatedJob
+        })
+
+    } catch (error) {
+
+        res.status(500).json({
+            success: false,
+            message: error.message
+        })
+
+    }
+}
+
+
+
+
 // Get Applicants Of Particular Job
 export const getJobApplicants = async (req, res) => {
 
@@ -217,9 +264,11 @@ export const updateApplicationStatus = async (req, res) => {
 
         const { status } = req.body
 
+        const normalizedStatus = String(status || "").toUpperCase()
+
         if (
-            status !== "ACCEPTED" &&
-            status !== "REJECTED"
+            normalizedStatus !== "ACCEPTED" &&
+            normalizedStatus !== "REJECTED"
         ) {
 
             return res.status(400).json({
@@ -256,12 +305,12 @@ export const updateApplicationStatus = async (req, res) => {
 
         }
 
-        application.status = status
+        application.status = normalizedStatus
 
         await application.save()
 
         // Notification
-        if (status === "ACCEPTED") {
+        if (normalizedStatus === "ACCEPTED") {
 
             NotificationService.sendAcceptedNotification(
                 application.labour,
@@ -279,7 +328,7 @@ export const updateApplicationStatus = async (req, res) => {
 
 })
 
-        if (status === "REJECTED") {
+        if (normalizedStatus === "REJECTED") {
 
             NotificationService.sendRejectedNotification(
                 application.labour,
@@ -290,7 +339,7 @@ export const updateApplicationStatus = async (req, res) => {
 
         res.status(200).json({
             success: true,
-            message: `Application ${status.toLowerCase()} successfully`,
+            message: `Application ${normalizedStatus.toLowerCase()} successfully`,
             application
         })
 

@@ -55,6 +55,10 @@ export const truncate = (str, len = 100) => {
 };
  
 export const getErrorMessage = (error) => {
+  if (!error?.response && error?.message === "Network Error") {
+    return "Server se connect nahi ho pa raha. Backend chalu hai ya nahi check karein.";
+  }
+
   return (
     error?.response?.data?.message ||
     error?.response?.data?.error ||

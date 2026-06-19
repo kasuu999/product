@@ -2,15 +2,12 @@ import mongoose from "mongoose"
 
 const userSchema = new mongoose.Schema({
     refreshToken: {
-   type: String
-},
+        type: String
+    },
 
     fullName: {
         type: String,
-       
-        resetPasswordToken: String,
-
-resetPasswordExpire: Date,
+        required: true
     },
 
     email: {
@@ -30,9 +27,12 @@ resetPasswordExpire: Date,
 
     role: {
         type: String,
-        enum: ["LABOUR", "CONTRACTOR"],
+        enum: ["LABOUR", "CONTRACTOR", "ADMIN"],
         required: true
     },
+
+    resetPasswordToken: String,
+    resetPasswordExpire: Date,
 
     skills: [String],
 
@@ -47,5 +47,5 @@ resetPasswordExpire: Date,
 })
 
 const User = mongoose.model("User", userSchema)
-console.log(userSchema)
+
 export default User

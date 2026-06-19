@@ -29,7 +29,7 @@ export const adminService = {
       data: {
         totalUsers: users.length,
         totalJobs: jobs.length,
-        activeJobs: jobs.filter((j) => j.status === "open").length,
+        activeJobs: jobs.filter((j) => j.status === "OPEN").length,
         totalApplications: 0,
         recentUsers: users.slice(0, 5),
         recentJobs: jobs.slice(0, 5),
